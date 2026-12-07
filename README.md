@@ -68,6 +68,13 @@ Hayır. `ToTensor` her seferinde aynı sonucu veren, tüm setlere uygulanan zoru
 görüntünün rastgele değiştirilmiş versiyonlarını (aynalama, kaydırma) üretir, sadece eğitim setine uygulanır ve amacı ezberlemeyi azaltmaktır.
 İkisi de kodda `transforms` içinde yan yana yazıldığı için karıştırılabiliyor.
 
+**DataLoader nedir, ne zaman yaptık, ne işe yarar?**
+Veriyi modele **paketler halinde** veren PyTorch aracı. 2. adımda kurduk, şimdi `veri.py` içinde duruyor.
+`Dataset` bir depo gibidir (`veri[5]` → tek görüntü + etiket); `DataLoader` bu depodan görüntüleri alıp 64'lük paketler yapar.
+Üç işi var: **paketleme** (64 görüntü → `(64, 3, 32, 32)`), **karıştırma** (her epoch'ta sıra değişir, model sıraya alışmaz),
+**anında dönüştürme** (ToTensor + Normalize'ı görüntü istendiği an uygular, hepsini önceden bellekte tutmaz).
+Eğitimde `for x, y in egitim_yukleyici:` döngüsü bir epoch'ta 704 paketi sırayla verir.
+
 </details>
 
 <details open>
