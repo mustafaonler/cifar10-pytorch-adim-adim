@@ -1,0 +1,14 @@
+# Python sanal ortamı (4,5 GB; requirements.txt ile yeniden kurulur)
+.venv/
+
+# CIFAR-10 verisi (340 MB; kod ilk çalıştırmada kendisi indirir)
+data/
+
+# Python ve Jupyter geçici dosyaları
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# Eğitilmiş model ağırlıkları (büyük dosyalar)
+*.pt
+*.pth
