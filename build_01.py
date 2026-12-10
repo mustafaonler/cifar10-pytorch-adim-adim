@@ -1,5 +1,5 @@
 """CIFAR-10 projesi - Adım 1 (Veriyi Tanıma) not defterini oluşturur."""
-import nbformat as nbf
+from nb_araci import defter_yaz
 
 HUCRELER = [
 r'''#MD# CIFAR-10 · Adım 1: Veriyi Tanıma
@@ -123,7 +123,8 @@ plt.show()
 r'''#MD## 4. Sınıflar dengeli mi?
 
 Bir sınıftan çok fazla örnek olsaydı, model "hep o sınıfı tahmin et" gibi tembel bir strateji öğrenebilirdi.
-(Önceki kredi kartı sorusunda bu sorunla karşılaşmıştın: dolandırıcılık örnekleri çok azdı.)
+(Örneğin kredi kartı dolandırıcılığı verisinde işlemlerin %99,8'i normaldir; "hepsi normal" diyen tembel bir model
+%99,8 doğruluk alır ama tek bir dolandırıcılığı bile yakalayamaz.)
 CIFAR-10'da durum nasıl?
 ''',
 
@@ -172,7 +173,7 @@ r'''#MD## Özet ve düşünme soruları
 - Bir görüntü bilgisayar için `(32, 32, 3)` şeklinde, 0–255 arası tam sayılardan oluşan bir dizidir
 - Test seti modelden ve tüm hesaplamalardan uzak tutulur
 
-**Kendine sor (cevapları bir sonraki adımda konuşacağız):**
+**Kendine sor** (cevaplar README'deki "Öğrenirken sorduğum sorular" bölümünde):
 1. Örnek ızgarasında birbirine en çok benzeyen iki sınıf hangileri? Sence model en çok hangilerini karıştıracak?
 2. Hiç öğrenmeyen, rastgele tahmin yapan bir modelin doğruluğu yaklaşık yüzde kaç olur?
 3. Piksel değerleri 0–255 arasında. Sinir ağına bu ham sayıları doğrudan vermenin bir sakıncası olabilir mi?
@@ -180,14 +181,5 @@ r'''#MD## Özet ve düşünme soruları
 ]
 
 
-def defter(hucreler):
-    nb = nbf.v4.new_notebook()
-    nb.metadata["kernelspec"] = {"name": "cifar10", "display_name": "Python (cifar10)", "language": "python"}
-    nb.cells = [nbf.v4.new_markdown_cell(h[3:]) if h.startswith("#MD") else nbf.v4.new_code_cell(h.strip("\n"))
-                for h in hucreler]
-    return nb
-
-
 if __name__ == "__main__":
-    nbf.write(defter(HUCRELER), "01_veriyi_tanima.ipynb")
-    print("01_veriyi_tanima.ipynb oluşturuldu")
+    defter_yaz(HUCRELER, "01_veriyi_tanima.ipynb")

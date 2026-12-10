@@ -1,5 +1,5 @@
 """CIFAR-10 projesi - Adım 3 (İlk Model ve Eğitim Döngüsü) not defterini oluşturur."""
-import nbformat as nbf
+from nb_araci import defter_yaz
 
 HUCRELER = [
 r'''#MD# CIFAR-10 · Adım 3: İlk Model ve Eğitim Döngüsü
@@ -368,14 +368,5 @@ aynı küçük deseni görüntünün her yerinde arayan bir yapı.
 ]
 
 
-def defter(hucreler):
-    nb = nbf.v4.new_notebook()
-    nb.metadata["kernelspec"] = {"name": "cifar10", "display_name": "Python (cifar10)", "language": "python"}
-    nb.cells = [nbf.v4.new_markdown_cell(h[3:]) if h.startswith("#MD") else nbf.v4.new_code_cell(h.strip("\n"))
-                for h in hucreler]
-    return nb
-
-
 if __name__ == "__main__":
-    nbf.write(defter(HUCRELER), "03_ilk_model.ipynb")
-    print("03_ilk_model.ipynb oluşturuldu")
+    defter_yaz(HUCRELER, "03_ilk_model.ipynb")

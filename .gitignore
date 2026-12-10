@@ -9,6 +9,5 @@ __pycache__/
 *.pyc
 .ipynb_checkpoints/
 
-# Eğitilmiş model ağırlıkları (büyük dosyalar)
-*.pt
-*.pth
+# Not: agirliklar/ içindeki eğitilmiş modeller (toplam ~7 MB) bilerek repoya dahil edildi,
+# böylece 7. adım yeniden eğitim yapmadan çalıştırılabilir.

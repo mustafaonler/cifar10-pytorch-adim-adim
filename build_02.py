@@ -1,5 +1,5 @@
 """CIFAR-10 projesi - Adım 2 (Ön İşleme ve DataLoader) not defterini oluşturur."""
-import nbformat as nbf
+from nb_araci import defter_yaz
 
 HUCRELER = [
 r'''#MD# CIFAR-10 · Adım 2: Ön İşleme ve DataLoader
@@ -258,21 +258,12 @@ r'''#MD## Özet
 | `DataLoader` | tek tek görüntüler | `(64, 3, 32, 32)` paketler, karışık sırada |
 
 **Kendine sor:**
-1. Ortalama ve standart sapmayı neden test setinden değil de eğitim setinden hesapladık?
-2. Batch boyutunu 64 yerine 512 yapsaydık bir epoch'ta kaç güncelleme olurdu? Bunun iyi ve kötü yanı ne olabilir?
-3. 3. adımda ilk modelimize bir paket vereceğiz. Model bu paket için ne çıktı üretmeli? (İpucu: 64 görüntü, 10 sınıf)
+1. Ortalama ve standart sapmayı neden test setinden değil de eğitim setinden hesapladık? *(cevap: 1. adım, 5. bölüm)*
+2. Batch boyutunu 64 yerine 512 yapsaydık bir epoch'ta kaç güncelleme olurdu? Bunun iyi ve kötü yanı ne olabilir? *(cevap: 5. adım)*
+3. 3. adımda ilk modelimize bir paket vereceğiz. Model bu paket için ne çıktı üretmeli? (İpucu: 64 görüntü, 10 sınıf) *(cevap: 3. adım)*
 ''',
 ]
 
 
-def defter(hucreler):
-    nb = nbf.v4.new_notebook()
-    nb.metadata["kernelspec"] = {"name": "cifar10", "display_name": "Python (cifar10)", "language": "python"}
-    nb.cells = [nbf.v4.new_markdown_cell(h[3:]) if h.startswith("#MD") else nbf.v4.new_code_cell(h.strip("\n"))
-                for h in hucreler]
-    return nb
-
-
 if __name__ == "__main__":
-    nbf.write(defter(HUCRELER), "02_on_isleme.ipynb")
-    print("02_on_isleme.ipynb oluşturuldu")
+    defter_yaz(HUCRELER, "02_on_isleme.ipynb")
