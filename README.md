@@ -8,17 +8,21 @@ anlayarak**, adım adım çözdüğüm öğrenme projesi. Her adım ayrı bir Ju
 
 ## Adımlar
 
-**İlerleme:** 7 adımdan 3'ü tamamlandı (%43) `███░░░░`
+**İlerleme:** 7 adımın 7'si tamamlandı (%100) `███████`
+
+**Sonuç:** Test setinde **%88,0** doğruluk (rastgele tahmin %10, ilk model %52,9).
+
+![Adım adım ilerleme](sonuclar/07_yolculuk.png)
 
 | # | Notebook | Konu | Sonuç |
 |---|---|---|---|
 | 1 | [01_veriyi_tanima](01_veriyi_tanima.ipynb) | Veriyi tanıma: görüntü = sayı tablosu, sınıf dağılımı, kanal istatistikleri | Veri dengeli; rastgele tahmin = %10 |
 | 2 | [02_on_isleme](02_on_isleme.ipynb) | `ToTensor`, `Normalize`, doğrulama seti, `DataLoader` | 45k eğitim / 5k doğrulama / 10k test |
 | 3 | [03_ilk_model](03_ilk_model.ipynb) | Tam bağlı ağ (MLP), kayıp, geri yayılım, eğitim döngüsü | Doğrulama **%52,9**; ezberleme ve "komşuluk körlüğü" görüldü |
-| 4 | — | Evrişimli sinir ağı (CNN) | *sırada* |
-| 5 | — | Eğitim döngüsünü derinlemesine: öğrenme oranı, batch boyutu | |
-| 6 | — | Ezberlemeyle mücadele: veri artırma, dropout, batch normalization | |
-| 7 | — | Değerlendirme: test seti, karışıklık matrisi | |
+| 4 | [04_cnn](04_cnn.ipynb) | Evrişimli sinir ağı (CNN): filtre, pooling, özellik haritaları | Doğrulama **%74,1** (daha az parametreyle); piksel karıştırınca %48,6'ya düştü |
+| 5 | [05_egitim_ayarlari](05_egitim_ayarlari.ipynb) | Öğrenme oranı, batch boyutu, kosinüs zamanlayıcısı | lr 0.1 → %33, 0.01 → %73, 0.001 → %51; batch 512 → %55 |
+| 6 | [06_ezberleme](06_ezberleme.ipynb) | Veri artırma, dropout, batch normalization | Doğrulama **%88,5**; eğitim–doğrulama farkı 24 puandan 2 puana indi |
+| 7 | [07_degerlendirme](07_degerlendirme.ipynb) | Test seti, sınıf bazında başarı, karışıklık matrisi | Test **%88,0**; en çok karışan: kedi ↔ köpek |
 
 ## Öğrenirken sorduğum sorular
 
@@ -90,11 +94,13 @@ Her güncelleme küçük bir adım olduğu için tek tur yetmez (1. epoch %46, 7
 ## Dosya yapısı
 
 ```
-veri.py          → veri hazırlama (dönüşümler, ayırma, DataLoader'lar)
-egitim.py        → eğitim döngüsü ve değerlendirme fonksiyonları
-build_0N.py      → N. adımın notebook'unu üreten betik
+veri.py          → veri hazırlama (dönüşümler, veri artırma, ayırma, DataLoader'lar)
+egitim.py        → eğitim döngüsü, değerlendirme, öğrenme eğrisi çizimi
+modeller.py      → MLP, CNN ve gelişmiş CNN tanımları
+build_0N.py      → N. adımın notebook'unu üreten betik (nb_araci.py ile)
 0N_*.ipynb       → çalıştırılmış notebook'lar (çıktılarıyla birlikte)
 sonuclar/        → grafikler ve eğitim geçmişleri
+agirliklar/      → eğitilmiş model ağırlıkları (.pt, GitHub'a yüklenmez)
 ```
 
 ## Kurulum
