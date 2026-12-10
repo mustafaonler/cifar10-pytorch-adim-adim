@@ -79,6 +79,12 @@ Veriyi modele **paketler halinde** veren PyTorch aracı. 2. adımda kurduk, şim
 **anında dönüştürme** (ToTensor + Normalize'ı görüntü istendiği an uygular, hepsini önceden bellekte tutmaz).
 Eğitimde `for x, y in egitim_yukleyici:` döngüsü bir epoch'ta 704 paketi sırayla verir.
 
+**Batch ve batch boyutu nedir, ne işe yarar?**
+Batch, modele **aynı anda** verilen görüntü grubudur; batch boyutu bu gruptaki görüntü sayısıdır (bizde 64).
+Model 64 görüntüyü birlikte işler, hatalarının **ortalamasına** bakıp ağırlıkları **bir kez** günceller.
+Tek tek vermek çok gürültülü ve yavaş, hepsini birden vermek belleğe sığmaz ve epoch başına tek güncelleme demektir; batch ikisinin ortası.
+Ayrıca GPU 64 görüntüyü paralel işleyerek hız kazandırır.
+
 </details>
 
 <details open>
@@ -88,6 +94,46 @@ Eğitimde `for x, y in egitim_yukleyici:` döngüsü bir epoch'ta 704 paketi sı
 Eğitim setinin tamamının modelden bir kez geçmesi. Bizde 45.000 görüntü ÷ 64'lük paket = 704 paket = 704 güncelleme = 1 epoch.
 Her güncelleme küçük bir adım olduğu için tek tur yetmez (1. epoch %46, 7. epoch %53). Ama çok fazla epoch **ezberlemeye** yol açar:
 7. epoch'tan sonra eğitim başarısı artarken doğrulama başarısı durdu. Doğru epoch sayısına doğrulama eğrisine bakarak karar verilir.
+
+</details>
+
+<details open>
+<summary><b>4. adım: CNN</b></summary>
+
+**MLP ve CNN nedir, farkları ne, nasıl çalışırlar?**
+**MLP (tam bağlı ağ)** görüntüyü 3.072 sayılık düz bir listeye çevirir; her nöron bu sayıların **hepsine** bakar.
+Hangi pikselin hangisinin yanında olduğunu bilmez (pikselleri karıştırınca sonucu değişmedi).
+**CNN (evrişimli ağ)** görüntüye 3×3'lük küçük **filtrelerle** bakar; filtre görüntü üzerinde kayarak komşu piksellerden
+kenar, köşe, doku gibi desenleri bulur. Aynı filtre her yerde kullanıldığı için daha az parametreyle çalışır, nesne nerede olursa olsun tanır.
+İlk katmanlar basit desenleri, sonraki katmanlar bunları birleştirip göz, tekerlek gibi parçaları yakalar; en sonda tam bağlı katman karar verir.
+Sonuç: MLP %52,9, CNN %74,1 (daha az parametreyle).
+
+</details>
+
+<details open>
+<summary><b>5. adım: Eğitim ayarları</b></summary>
+
+**Öğrenme oranı nedir, ne işe yarar?**
+Her güncellemede ağırlıkların **ne kadar büyük adımla** değişeceğini belirleyen sayı: `yeni ağırlık = eski − öğrenme oranı × gradyan`.
+Gradyan yönü söyler, öğrenme oranı adımın boyunu. Çok büyükse model savrulur ve öğrenemez (0,1 → %33),
+çok küçükse çok yavaş öğrenir (0,001 → %51); uygun değer (0,01 → %73) doğrulama setine bakılarak seçilir.
+
+</details>
+
+<details open>
+<summary><b>6. adım: Ezberlemeyle mücadele</b></summary>
+
+**Veri artırma nedir, ne işe yarar?**
+Eğitim görüntülerini her epoch'ta **rastgele değiştirerek** (kaydırma, aynalama) göstermek. Aynalanmış kedi hâlâ kedidir;
+model aynı görüntüyü hiç birebir aynı görmediği için **ezberleyemez**, nesnenin kendisini öğrenmek zorunda kalır. Sadece eğitim setine uygulanır.
+
+**Dropout nedir, ne işe yarar?**
+Eğitim sırasında her adımda nöronların bir kısmını (bizde %30) **rastgele kapatmak**. Model tek bir nörona ya da tek bir ipucuna
+(ör. "mavi arka plan = gemi") güvenemez, birçok farklı ipucu öğrenir; bu da ezberlemeyi azaltır. Değerlendirmede kapalıdır, tüm nöronlar çalışır.
+
+**BatchNorm nedir, ne işe yarar?**
+2. adımdaki normalizasyonun **ağın içindeki** hali: her evrişim katmanının çıktısını, paket içinde ortalama 0, standart sapma 1 olacak şekilde ölçekler.
+Katmanlar arasında sayıların aşırı büyüyüp küçülmesini engeller; eğitim daha **kararlı ve hızlı** olur, daha büyük öğrenme oranı kullanılabilir.
 
 </details>
 
